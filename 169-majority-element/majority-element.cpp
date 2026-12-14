@@ -2,9 +2,9 @@ class Solution {
 public:
     int majorityElement(vector<int>& nums) {
         unordered_map<int,int> mp;
-        for(int i=0;i<nums.size();i++)
+        for(int i:nums)
         {
-            mp[nums[i]]++;
+            mp[i]++;
         }
         for(int i:nums)
         {
