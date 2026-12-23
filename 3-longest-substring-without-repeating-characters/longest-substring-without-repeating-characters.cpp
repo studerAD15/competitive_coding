@@ -12,7 +12,7 @@ public:
                 left++;
             }
             st.insert(s[right]);
-            ans=max(ans,(int)st.size());
+            ans=max(ans,right-left+1);
         }
         return ans;
     }
