@@ -11,20 +11,18 @@
 class Solution {
 public:
     TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
-        TreeNode* curr=root;
-        while(curr!=nullptr)
+        while(root!=nullptr)
         {
-            if(curr->val<p->val && curr->val <q->val)
+            if(p->val<root->val && q->val<root->val)
             {
-                curr=curr->right;
+                root=root->left;
             }
-            else if(curr->val>p->val && curr->val >q->val)
+            else if(p->val >root->val && q->val>root->val)
             {
-                curr=curr->left;
+                root=root->right;
             }
-            else
-            {
-                return curr;
+            else{
+                return root;
             }
         }
         return nullptr;
