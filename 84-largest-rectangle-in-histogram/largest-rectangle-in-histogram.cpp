@@ -1,53 +1,31 @@
 class Solution {
 public:
     int largestRectangleArea(vector<int>& heights) {
-        stack<int> st;
         int n=heights.size();
-        vector<int> left(n);
-        vector<int> right(n);
-        for(int i=0;i<n;i++)
+        int ans=0;
+        stack<int> st;
+        for(int i=0;i<=n;i++)
         {
-            while(!st.empty() && heights[st.top()]>=heights[i])
+            while(!st.empty() &&((i==n)||heights[st.top()]>=heights[i]))
             {
+                int height=heights[st.top()];
                 st.pop();
+                int width;
+                if(st.empty())
+                {
+                    width=i;
+                }
+                else{
+                    width=i-st.top()-1;
+                }
+                int area=width*height;
+                ans=max(ans,area);  
             }
-            if(st.empty())
-            {
-                left[i]=-1;
-            }
-            else
-            {
-                left[i]=st.top();
-            }
-            st.push(i);
+            if(i<n)
+                {
+                    st.push(i);
+                }
         }
-        while(!st.empty())
-        {
-            st.pop();
-        }
-        for(int i=n-1;i>=0;i--)
-        {
-            while(!st.empty() && heights[st.top()]>=heights[i])
-            {
-                st.pop();
-            }
-            if(st.empty())
-            {
-                right[i]=n;
-            }
-            else
-            {
-                right[i]=st.top();
-            }
-            st.push(i);
-        }
-        int area=0;
-        int maxarea=0;
-        for(int i=0;i<n;i++)
-        {
-            area=heights[i]*(right[i]-left[i]-1);
-            maxarea=max(maxarea,area);
-        }
-        return maxarea;
-    }
+         return ans;
+    }   
 };
